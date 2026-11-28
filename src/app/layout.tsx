@@ -9,19 +9,21 @@ import AppLinkSource from "@/components/AppLinkSource";
 
 import PlausibleProvider from 'next-plausible'
 import { Metadata } from 'next';
+import { en } from '@/i18n/en';
 
-const SITE_TITLE = 'API0 - Intelligence on demand for any application';
-const SITE_DESCRIPTION =
-  'Add an intelligent interface to any application. Import your API and your team uses it from Teams, WhatsApp, Telegram or Claude, in plain language. No rewrite, fully in the cloud.';
+// The English home page's title and description, kept in the copy file.
+const SITE_TITLE = en.meta.title;
+const SITE_DESCRIPTION = en.meta.description;
 
 // What LinkedIn, X, Slack and the rest show when api0.ai is shared. The image
 // is a static file (public/og.png, 1200×630): a link preview must never depend
 // on a route that can fail. Pages with their own image (blog posts) override it.
+// Drawn from scripts/og-image.html: the command to redraw it is at its top.
 const SHARE_IMAGE = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'api0 — Add an intelligent interface to any application',
+  alt: 'api0 — The Zero Trust layer for AI tool use. Every action runs as the person asking; the AI never sees a credential.',
 };
 
 export const metadata: Metadata = {

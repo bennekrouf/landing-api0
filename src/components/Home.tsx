@@ -1,7 +1,7 @@
 // src/components/Home.tsx — the homepage, in English (/) or French (/fr).
 
 import Link from 'next/link';
-import { copyFor, type Lang } from '@/i18n';
+import { copyFor, localePath, type Lang } from '@/i18n';
 import { Upload, Plug, ShieldCheck, ArrowRight, Cpu, Fingerprint, Coins, Workflow, Check, X, Building2, Wrench } from 'lucide-react';
 
 const APP_URL = 'https://app.api0.ai';
@@ -37,7 +37,7 @@ export function Home({ lang }: { lang: Lang }) {
         <div className="container mx-auto px-4 text-center">
           <div className="eyebrow text-[#FF6B00] mb-4">{t.eyebrow}</div>
           <h1 className="text-4xl sm:text-6xl font-bold mb-8 text-foreground leading-[1.1]">
-            {t.titleBefore}<span className="chip-highlight">{t.titleHighlight}</span>
+            {t.titleBefore}<span className="chip-highlight whitespace-nowrap">{t.titleHighlight}</span>{t.titleAfter}
           </h1>
           <p className="text-xl sm:text-2xl font-semibold text-foreground mb-6 max-w-2xl mx-auto">
             {t.tagline}
@@ -59,7 +59,7 @@ export function Home({ lang }: { lang: Lang }) {
               <ArrowRight className="ml-2 w-4 h-4" />
             </a>
             <Link
-              href="#auth"
+              href={localePath(lang, '/security')}
               className="btn-cap-light inline-flex items-center px-6 py-3 rounded-lg border border-border text-foreground hover:border-[#FF6B00] hover:text-[#FF6B00] transition duration-200"
             >
               {t.ctaAuth}

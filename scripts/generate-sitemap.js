@@ -21,6 +21,7 @@ const BILINGUAL_PAGES = [
   { path: '/use-cases', changefreq: 'monthly', priority: '0.8' },
   { path: '/fit', changefreq: 'monthly', priority: '0.7' },
   { path: '/guides', changefreq: 'weekly', priority: '0.9' },
+  { path: '/security', changefreq: 'monthly', priority: '0.7' },
 ];
 
 // English-only pages.
