@@ -1,7 +1,7 @@
 // src/i18n/index.ts
 //
 // The landing page in English (/, /pricing, /fit) and French (/fr, /fr/pricing, /fr/fit).
-// The guides are in both (/guides, /fr/guides). The blog and the legal pages
+// The guides and the security page are in both (/guides, /fr/guides, /security, /fr/security). The blog and the legal pages
 // stay in English. A language's copy lives in
 // its own file (en.ts, fr.ts); both follow the `Copy` shape of en.ts, so a
 // string missing in French fails the build.
@@ -24,10 +24,10 @@ export function langOf(pathname: string | null | undefined): Lang {
   return pathname === '/fr' || pathname?.startsWith('/fr/') ? 'fr' : 'en';
 }
 
-/** A page's path in `lang`: home, pricing, use cases, guides and the fit check are translated; others stay English. */
-export type LocalPage = '/' | '/pricing' | '/use-cases' | '/guides' | '/fit';
+/** A page's path in `lang`: home, pricing, use cases, guides, the fit check and security are translated; others stay English. */
+export type LocalPage = '/' | '/pricing' | '/use-cases' | '/guides' | '/fit' | '/security';
 
-const LOCAL_PAGES: string[] = ['/', '/pricing', '/use-cases', '/guides', '/fit'];
+const LOCAL_PAGES: string[] = ['/', '/pricing', '/use-cases', '/guides', '/fit', '/security'];
 
 /** The same guide in the other language: guides are paired by number. */
 const pairs = guidePairs as { en?: string; fr?: string }[];

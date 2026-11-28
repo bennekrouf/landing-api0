@@ -16,6 +16,7 @@ const Navigation = () => {
   const useCases = localePath(lang, '/use-cases');
   const guides = localePath(lang, '/guides');
   const fit = localePath(lang, '/fit');
+  const security = localePath(lang, '/security');
 
   // The root layout says lang="en"; a French page says so once it runs.
   React.useEffect(() => {
@@ -33,6 +34,7 @@ const Navigation = () => {
     if (path === useCases) return currentPath === useCases;
     if (path === fit) return currentPath === fit;
     if (path === guides) return currentPath === guides || currentPath.startsWith(`${guides}/`);
+    if (path === security) return currentPath === security;
     if (path === '/blog') return currentPath === '/blog' || currentPath.startsWith('/blog/');
     return false;
   };
@@ -49,7 +51,7 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Text logo with styling */}
-          <Link href={home} className="flex items-center space-x-2">
+          <Link href={home} className="flex items-center space-x-2 shrink-0 whitespace-nowrap">
             <span className="text-xl font-bold tracking-tight group">
               api<span className="relative inline-block text-[#FF6B00] font-black transform -rotate-12 transition-transform duration-300 group-hover:rotate-0">
                 <span className="relative z-10">0</span>
@@ -60,7 +62,7 @@ const Navigation = () => {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 ml-6 whitespace-nowrap">
             {/* <a */}
             {/*   href="https://app.api0.ai" */}
             {/*   target="_blank" */}
@@ -94,6 +96,12 @@ const Navigation = () => {
               {t.guides}
             </Link>
             <Link
+              href={security}
+              className={`${isActive(security) ? 'text-foreground font-medium' : 'text-muted-foreground'} hover:text-foreground transition-colors`}
+            >
+              {t.security}
+            </Link>
+            <Link
               href={fit}
               className={`${isActive(fit) ? 'text-foreground font-medium' : 'text-muted-foreground'} hover:text-foreground transition-colors`}
             >
@@ -117,7 +125,13 @@ const Navigation = () => {
             </a>
           </div>
 
-          <div className="md:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3 whitespace-nowrap">
+            <Link
+              href={security}
+              className={`${isActive(security) ? 'text-foreground font-medium' : 'text-muted-foreground'} hidden md:inline text-sm hover:text-foreground transition-colors`}
+            >
+              {t.security}
+            </Link>
             <Link
               href={pricing}
               className={`${isActive(pricing) ? 'text-foreground font-medium' : 'text-muted-foreground'} text-sm hover:text-foreground transition-colors`}

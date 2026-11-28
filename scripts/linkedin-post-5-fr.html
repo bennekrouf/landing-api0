@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  French picture for LinkedIn post 5, what api0 does not do yet
+  (positioning-update-2026-10.md, section 5). 1200×630, drawn at 2×.
+  Same look as og-image.html. Redraw it with:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+      --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=2 \
+      --screenshot=../linkedin-post-5-api0-fr.png scripts/linkedin-post-5-fr.html
+
+  The six items are security.limits in src/i18n/fr.ts: when that list
+  changes, this picture changes with it.
+  English version: linkedin-post-5.html. Change both together.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    box-sizing: border-box; padding: 58px 80px 50px;
+    display: flex; flex-direction: column;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  .eyebrow { color: #FF6B00; font-size: 21px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  h1 { margin: 14px 0 0; font-size: 50px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  .list {
+    margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px;
+    border: 2px solid #FF6B00; border-radius: 16px; padding: 28px 32px;
+  }
+  .item { display: flex; gap: 16px; align-items: flex-start; }
+  .box { flex: none; width: 22px; height: 22px; border: 2px solid #64748b; border-radius: 50%; margin-top: 3px; }
+  .t { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .s { font-size: 16.5px; color: #94a3b8; margin-top: 4px; line-height: 1.3; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 21px; color: #94a3b8; }
+  .foot .site { color: #f8fafc; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">À lire ici, pas pendant une revue</div>
+  <h1>Ce qu’api0 ne fait pas encore</h1>
+  <div class="list">
+    <div class="item"><div class="box"></div><div><div class="t">Une clé partagée reste partagée</div><div class="s">La cible voit une identité ; nous journalisons la personne.</div></div></div>
+    <div class="item"><div class="box"></div><div><div class="t">Ni test d’intrusion ni certification</div><div class="s">Pas encore de SOC 2 ni d’ISO 27001.</div></div></div>
+    <div class="item"><div class="box"></div><div><div class="t">Injection de prompt non empêchée</div><div class="s">Limitée aux droits d’une personne, et journalisée.</div></div></div>
+    <div class="item"><div class="box"></div><div><div class="t">Journaux dans notre tableau de bord</div><div class="s">Pas encore d’export vers votre SIEM.</div></div></div>
+    <div class="item"><div class="box"></div><div><div class="t">Pas de contrôle de l’appareil</div><div class="s">Cela reste chez votre fournisseur d’identité.</div></div></div>
+    <div class="item"><div class="box"></div><div><div class="t">Pas encore hébergé en Suisse</div><div class="s">Développé ici ; les serveurs n’y sont pas encore.</div></div></div>
+  </div>
+  <div class="foot">
+    <span>Chaque point disparaît quand il est vrai.</span>
+    <span class="site">api0.ai/fr/security</span>
+  </div>
+</body>
+</html>

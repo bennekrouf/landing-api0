@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  French picture for LinkedIn post 3, the request path (positioning-update-2026-10.md,
+  section 5). 1200×630, drawn at 2×. Same look as og-image.html. Redraw it with:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+      --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=2 \
+      --screenshot=../linkedin-post-3-api0-fr.png scripts/linkedin-post-3-fr.html
+
+  The steps are the four on api0.ai/fr/security (security.steps in src/i18n/fr.ts).
+  English version: linkedin-post-3.html. Change both together.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    box-sizing: border-box; padding: 54px 72px 48px;
+    display: flex; flex-direction: column;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  .eyebrow { color: #FF6B00; font-size: 20px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  h1 { margin: 12px 0 0; font-size: 42px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; }
+
+  .model-row { margin-top: 34px; display: flex; justify-content: center; padding-left: 40px; }
+  .model {
+    border: 1.5px dashed #64748b; border-radius: 12px; padding: 12px 22px;
+    font-size: 18px; color: #cbd5e1; text-align: center;
+  }
+  .model b { color: #f8fafc; font-weight: 600; }
+  .links { display: flex; justify-content: center; gap: 120px; padding-left: 40px; height: 34px;
+    color: #64748b; font-size: 15px; }
+  .links span { border-left: 1.5px dashed #64748b; padding-left: 8px; display: flex; align-items: center; }
+
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .end {
+    width: 168px; flex: none; border-radius: 12px; padding: 14px 16px;
+    background: #111827; border: 1px solid #334155; font-size: 15px; color: #94a3b8;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .end .k { color: #f8fafc; font-weight: 600; font-size: 18px; margin-bottom: 6px; }
+  .end .msg { font-style: italic; color: #cbd5e1; font-size: 16px; line-height: 1.3; }
+  .arrow { width: 34px; flex: none; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 26px; }
+  .gw {
+    flex: 1; border: 2px solid #FF6B00; border-radius: 14px; padding: 14px 14px 12px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; position: relative;
+  }
+  .gw .tag { position: absolute; top: -12px; left: 16px; background: #172033; padding: 0 8px;
+    color: #FF6B00; font-size: 17px; font-weight: 700; }
+  .step { background: #1e293b; border-radius: 10px; padding: 12px 12px; font-size: 14.5px; color: #94a3b8; line-height: 1.3; border: 1.5px solid transparent; }
+  .step .n { color: #FF6B00; font-weight: 700; font-size: 20px; }
+  .step .t { color: #f8fafc; font-weight: 600; font-size: 18px; margin: 2px 0 4px; }
+  .step.hold { border: 1.5px solid #FF6B00; }
+  .key { margin-top: 8px; color: #FF6B00; font-size: 14.5px; font-weight: 600; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; color: #94a3b8; }
+  .foot .site { color: #f8fafc; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">Un appel d’outil, quatre étapes</div>
+  <h1>Le modèle écrit la requête.<br>La passerelle garde la clé.</h1>
+
+  <div class="model-row"><div class="model"><b>Modèle IA</b> · voit la requête et la réponse, jamais la clé</div></div>
+  <div class="links"><span>requête</span><span>réponse</span></div>
+
+  <div class="row">
+    <div class="end"><div class="k">Teams</div><div class="msg">« Marque la facture 4812 comme payée »</div></div>
+    <div class="arrow">→</div>
+    <div class="gw">
+      <div class="tag">api0</div>
+      <div class="step"><div class="n">1</div><div class="t">Identifier</div>a.keller, Finance. Compte non relié : aucun outil.</div>
+      <div class="step"><div class="n">2</div><div class="t">Limiter</div>Seuls les outils de son entreprise.</div>
+      <div class="step hold"><div class="n">3</div><div class="t">Ajouter</div>Son identifiant, déchiffré pour cet appel seulement.<div class="key">L’identifiant reste ici.</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Journaliser</div>Qui, quel outil, quand, résultat. Pas le contenu.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="end"><div class="k">Votre application</div>Applique ses droits, enregistre son nom.</div>
+  </div>
+
+  <div class="foot">
+    <span>L’IA ne voit jamais l’identifiant.</span>
+    <span class="site">api0.ai/fr/security</span>
+  </div>
+</body>
+</html>
