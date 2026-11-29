@@ -9,7 +9,7 @@ import React, { useEffect, useSyncExternalStore } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { copyFor, type Lang } from '@/i18n';
 import { TeamsMark, TelegramMark, WhatsAppMark } from '@/components/brand-icons';
-import { DisplayCurrency, Rates, displayPrice, guessCurrency } from '@/lib/display-currency';
+import { DisplayCurrency, Rates, displayPrice, formatNumber, guessCurrency } from '@/lib/display-currency';
 
 export interface PricingPlan {
   id: string;
@@ -101,7 +101,7 @@ export function Pricing({ plans, rates, lang = 'en' }: { plans: PricingPlan[]; r
                 {plan.seat_price_cents > 0 && (
                   <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#FF6B00]" />{t.perExtraSeat(price(plan.seat_price_cents, plan.currency))}</li>
                 )}
-                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#FF6B00]" />{t.creditsPerMonth(plan.monthly_credits.toLocaleString(t.numberLocale))}</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#FF6B00]" />{t.creditsPerMonth(formatNumber(plan.monthly_credits, t.numberLocale))}</li>
                 {plan.overage_cents_per_1k > 0 && (
                   <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#FF6B00]" />{t.overage(price(plan.overage_cents_per_1k, plan.currency))}</li>
                 )}

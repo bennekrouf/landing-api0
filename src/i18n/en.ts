@@ -189,7 +189,7 @@ export const en = {
   },
   pricing: {
     title: 'Pricing per tenant',
-    lead: 'Seats and credits included. Extra members per seat; credits past the allowance on the next invoice.',
+    lead: 'Seats and credits included. Extra members per seat; credits past the allowance on the next invoice. A seat is a member of your team: your end users, on Telegram, WhatsApp, Teams or through Claude, are not seats, however many there are.',
     perMonth: '/ month',
     channelsLabel: 'Your API in',
     seatsIncluded: (n: number) => `${n} seats included`,

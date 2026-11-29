@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickCurrency } from './display-currency.ts';
+import { displayPrice, formatNumber, pickCurrency } from './display-currency.ts';
 
 test('a Swiss language region shows CHF', () => {
   for (const tag of ['fr-CH', 'de-CH', 'it-CH', 'gsw-CH', 'de-LI']) {
@@ -42,4 +42,16 @@ test('everyone else sees USD', () => {
 test('malformed language tags are ignored', () => {
   assert.equal(pickCurrency(['not a tag', 'de-AT'], undefined), 'eur');
   assert.equal(pickCurrency([''], 'Asia/Tokyo'), 'usd');
+});
+
+test('fr-CH numbers use the apostrophe and the point, whatever the runtime\'s locale data says', () => {
+  assert.equal(formatNumber(20000, 'fr-CH'), "20'000");
+  assert.equal(formatNumber(500000, 'fr-CH'), "500'000");
+  assert.equal(displayPrice(190000, 'chf', 'chf', {}, 'fr-CH'), "1'900\u00A0CHF");
+  assert.equal(displayPrice(3950, 'chf', 'chf', {}, 'fr-CH'), '39.50\u00A0CHF');
+});
+
+test('en-US numbers keep the comma', () => {
+  assert.equal(formatNumber(20000, 'en-US'), '20,000');
+  assert.equal(displayPrice(190000, 'chf', 'chf', {}, 'en-US'), 'CHF\u00A01,900');
 });
