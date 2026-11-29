@@ -92,10 +92,37 @@ export function displayPrice(cents: number, billed: string, shown: DisplayCurren
 
 function format(value: number, currency: string, locale: string | undefined) {
   const whole = Number.isInteger(Math.round(value * 100) / 100);
-  return new Intl.NumberFormat(locale, {
+  return pinned(new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: currency.toUpperCase(),
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: 2,
-  }).format(value);
+  }).formatToParts(value), locale);
+}
+
+/** A count as `locale` writes it: 20000 → "20'000" in fr-CH, "20,000" in en-US. */
+export function formatNumber(value: number, locale?: string): string {
+  return pinned(new Intl.NumberFormat(locale).formatToParts(value), locale);
+}
+
+/**
+ * Separators fixed here rather than taken from the runtime's locale data, so the
+ * server (Node's ICU) and the browser (its own) write the same text and the page
+ * hydrates. They disagree on fr-CH: Node writes "20'000", recent browsers
+ * "20 000" with a narrow space. Swiss usage is the apostrophe and the point.
+ * Spaces become one kind, a no-break space, for the same reason.
+ */
+const SEPARATORS: Record<string, { group: string; decimal: string }> = {
+  'fr-CH': { group: "'", decimal: '.' },
+};
+
+function pinned(parts: Intl.NumberFormatPart[], locale: string | undefined): string {
+  const fixed = locale ? SEPARATORS[locale] : undefined;
+  return parts
+    .map(p => {
+      if (fixed && p.type === 'group') return fixed.group;
+      if (fixed && p.type === 'decimal') return fixed.decimal;
+      return p.value.replace(/\s/g, '\u00A0');
+    })
+    .join('');
 }
