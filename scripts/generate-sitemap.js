@@ -24,11 +24,10 @@ const BILINGUAL_PAGES = [
   { path: '/security', changefreq: 'monthly', priority: '0.7' },
 ];
 
-// English-only pages.
+// English-only pages. /privacy and /terms are noindex, so they stay out:
+// a sitemap URL that says noindex is reported as an error.
 const ENGLISH_PAGES = [
   { path: '/blog', changefreq: 'daily', priority: '0.9' },
-  { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
-  { path: '/terms', changefreq: 'yearly', priority: '0.3' },
 ];
 
 const enUrl = (p) => `${BASE_URL}${p}`;
