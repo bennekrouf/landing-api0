@@ -24,10 +24,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Handle WWW redirect only
-  if (url.hostname === 'www.api0.ai') {
-    url.hostname = 'api0.ai';
-    return NextResponse.redirect(url, 301);
+  // www → apex. Behind nginx, nextUrl's host is the upstream (localhost), so
+  // read the host the visitor asked for; without this www served every page
+  // with 200 and Google filed them as duplicates.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').split(':')[0].toLowerCase();
+  if (host === 'www.api0.ai') {
+    return NextResponse.redirect(`https://api0.ai${url.pathname}${url.search}`, 301);
   }
 
 

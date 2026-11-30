@@ -8,6 +8,7 @@ import { getBlogPosts } from '@/lib/blog';
 export const metadata = {
   title: 'Blog',
   description: 'Guides and architecture notes on MCP, AI agents and connecting Claude to your existing APIs.',
+  alternates: { canonical: '/blog' },
   openGraph: {
     title: 'API0 Blog',
     description: 'Guides and architecture notes on MCP, AI agents and connecting Claude to your existing APIs.',
