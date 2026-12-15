@@ -467,4 +467,11 @@ export const en = {
     privacyBefore: 'Personal data, providers and retention:',
     privacyLink: 'privacy policy',
   },
+  consent: {
+    title: 'Cookies and advertising',
+    body: 'We would like to load the Meta advertising pixel, so we can tell which of our ads actually work. Nothing is loaded unless you agree, and it never sees your API keys, your endpoints or your traffic.',
+    privacyLink: 'Read our privacy policy',
+    accept: 'Accept',
+    refuse: 'Refuse',
+  },
 };

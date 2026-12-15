@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { adsPixelId } from "@/lib/consent";
+import ConsentResetLink from "@/components/ConsentResetLink";
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -16,7 +18,7 @@ export default function PrivacyPage() {
       <div className="prose prose-lg dark:prose-invert max-w-none">
         <p className="text-muted-foreground mb-8">
           {/* A fixed date: change it whenever the policy below changes. */}
-          <strong>Last updated:</strong> October 6, 2026
+          <strong>Last updated:</strong> December 15, 2026
         </p>
 
         <section className="mb-8">
@@ -83,8 +85,15 @@ export default function PrivacyPage() {
 
           <h3 className="text-xl font-medium mb-3">2.6 Website and dashboard</h3>
           <p>
-            We use Plausible Analytics on api0.ai and app.api0.ai. It does not use cookies and does not collect personal
-            data. The dashboard stores your sign-in session and display preferences, such as the theme, in your browser.
+            We use Plausible Analytics on api0.ai and app.api0.ai. Plausible does not use cookies and does not collect
+            personal data.{' '}
+            {adsPixelId() && (
+              <>
+                On this website only, and only if you agree to it, we also load the Meta advertising pixel, which does
+                both — see section 9a.{' '}
+              </>
+            )}
+            The dashboard stores your sign-in session and display preferences, such as the theme, in your browser.
           </p>
         </section>
 
@@ -117,6 +126,12 @@ export default function PrivacyPage() {
             <li>Meta (WhatsApp) and Telegram, which carry messages to and from the assistant</li>
             <li>Our email provider, for the emails described above</li>
             <li>Plausible Analytics, for website and dashboard statistics</li>
+            {adsPixelId() && (
+              <li>
+                Meta (Facebook), in a second and separate role from the one above: its advertising pixel, which runs on
+                this website only, and only if you have agreed to it
+              </li>
+            )}
           </ul>
           <p className="mb-4">
             Your own applications, and services you connect (for example Azure DevOps), receive the tool calls and credentials
@@ -182,10 +197,53 @@ export default function PrivacyPage() {
         <section className="mb-8">
           <h2 className="text-2xl font-semibold mb-4">9. Cookies</h2>
           <p>
-            We use no advertising or tracking cookies. The dashboard keeps your sign-in session and preferences in your
-            browser, which it needs in order to work.
+            {adsPixelId() ? (
+              <>
+                The dashboard keeps your sign-in session and preferences in your browser, which it needs in order to
+                work, and sets nothing else. On this website, the Meta advertising pixel described in section 9a sets
+                cookies — but only on this website, and only after you have agreed to it. If you have not agreed, or
+                have refused, no advertising or tracking cookie is set anywhere.
+              </>
+            ) : (
+              <>
+                We use no advertising or tracking cookies. The dashboard keeps your sign-in session and preferences in
+                your browser, which it needs in order to work.
+              </>
+            )}
           </p>
         </section>
+
+        {/* Only when there is actually a pixel to consent to. A policy
+            describing a tracker the site does not load is worse than silence. */}
+        {adsPixelId() && (
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold mb-4">9a. Advertising</h2>
+            <p className="mb-4">
+              If you agree to it, we load the Meta (Facebook) advertising pixel. It tells us which of our ads brought
+              people to this site and whether they went on to open the dashboard or write to us. It is never loaded
+              before you have agreed.
+            </p>
+            <p className="mb-4">
+              It runs on this website only. It does not run on the dashboard at app.api0.ai, which carries no
+              advertising pixel at all. It is never sent your API keys, your endpoints, the specifications you upload,
+              your customers&apos; names or any request payload — only that an anonymous visit or click happened, and
+              whether that click was to the dashboard or to a contact address. Meta is based in the United States and
+              its own{' '}
+              <a
+                href="https://www.facebook.com/privacy/policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FF6B00] hover:underline"
+              >
+                privacy policy
+              </a>{' '}
+              governs what it does with that data. If you refuse, nothing is loaded, and your refusal is remembered.
+            </p>
+            <p>
+              <ConsentResetLink />
+            </p>
+          </section>
+        )}
 
         <section className="mb-8">
           <h2 className="text-2xl font-semibold mb-4">10. Children&apos;s Privacy</h2>

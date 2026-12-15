@@ -469,4 +469,11 @@ export const fr: Copy = {
     privacyBefore: 'Données personnelles, prestataires et conservation :',
     privacyLink: 'politique de confidentialité (en anglais)',
   },
+  consent: {
+    title: 'Cookies et publicité',
+    body: 'Nous souhaitons charger le pixel publicitaire de Meta, afin de savoir quelles publicités fonctionnent réellement. Rien n’est chargé sans votre accord, et il ne voit jamais vos clés d’API, vos endpoints ni votre trafic.',
+    privacyLink: 'Lire notre politique de confidentialité (en anglais)',
+    accept: 'Accepter',
+    refuse: 'Refuser',
+  },
 };
