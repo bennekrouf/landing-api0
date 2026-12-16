@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./svg.css";
 
+import ConsentBanner from '@/components/ConsentBanner';
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -97,6 +98,10 @@ export default function RootLayout({
               </main>
               <Footer />
             </div>
+            {/* Renders nothing unless an advertising pixel is configured
+                (NEXT_PUBLIC_META_PIXEL_ID) and the visitor has not yet
+                answered. */}
+            <ConsentBanner />
           </ThemeProvider>
         </PlausibleProvider>
 
